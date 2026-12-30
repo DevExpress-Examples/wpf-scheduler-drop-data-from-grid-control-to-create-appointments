@@ -19,6 +19,7 @@ Namespace DragDropFromGridExample
         Private Shared rnd As Random = New Random()
 
         Protected Sub New()
+            Appointments = New ObservableCollection(Of MedicalAppointment)()
             CreateDoctors()
             CreatePatients()
         End Sub
@@ -50,14 +51,5 @@ Namespace DragDropFromGridExample
 
             Patients = result
         End Sub
-
-        Private Function GenerateNineNumbers(ByVal rand As Random) As String
-            Dim result As String = ""
-            For i As Integer = 0 To 9 - 1
-                result += rand.Next(9).ToString()
-            Next
-
-            Return result
-        End Function
     End Class
 End Namespace
