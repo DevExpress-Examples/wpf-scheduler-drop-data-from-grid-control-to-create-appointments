@@ -23,6 +23,7 @@ namespace DragDropFromGridExample {
         static Random rnd = new Random();
 
         protected MainViewModel() {
+            Appointments = new ObservableCollection<MedicalAppointment>();
             CreateDoctors();
             CreatePatients();
         }
@@ -52,14 +53,6 @@ namespace DragDropFromGridExample {
                 result.Add(patient);
             }
             Patients = result;
-        }
-
-        private string GenerateNineNumbers(Random rand) {
-            string result = "";
-            for (int i = 0; i < 9; i++) {
-                result += rand.Next(9).ToString();
-            }
-            return result;
         }
     }
 }
